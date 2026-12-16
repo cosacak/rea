@@ -5,8 +5,8 @@ on:
     branches: [main]
   pull_request:
   schedule:
-    - cron: "23 1,5,7,11,13,17,19,23 * * *"
-    - cron: "23 9,15,21 * * *"
+    - cron: "23 9,21 * * *"
+    - cron: "23 15 * * *"
     - cron: "23 3 * * *"
   workflow_dispatch:
   workflow_call:
@@ -135,7 +135,7 @@ jobs:
           # verification need ancestry, but read changed paths from Git trees.
           # Full qualification and warm main pushes need only HEAD.
           # Keep the nonzero branch first: numeric 0 is falsy in Actions expressions.
-          fetch-depth: ${{ (env.CI_FULL == 'true' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && vars.REA_CI_FULL_ON_PUSH != 'true') || (github.event_name == 'schedule' && github.event.schedule != '23 1,5,7,11,13,17,19,23 * * *')) && 1 || 0 }}
+          fetch-depth: ${{ (env.CI_FULL == 'true' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && vars.REA_CI_FULL_ON_PUSH != 'true') || (github.event_name == 'schedule' && github.event.schedule != '23 9,21 * * *')) && 1 || 0 }}
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /.nvmrc
@@ -163,14 +163,14 @@ jobs:
           CI_REPOSITORY_ID: ${{ github.repository_id }}
           CI_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
           CI_FORCE_FULL: ${{ github.event.schedule == '23 3 * * *' }}
-          CI_QUALIFICATION_TIER: ${{ github.event.schedule == '23 1,5,7,11,13,17,19,23 * * *' && 'fast' || 'full' }}
+          CI_QUALIFICATION_TIER: ${{ github.event.schedule == '23 9,21 * * *' && 'fast' || 'full' }}
         run: node scripts/ci/qualification.mjs
       - name: Find a verified ancestor for main selection
         id: baseline
         if: >-
           inputs.source_sha == '' &&
           ((github.event_name == 'push' && vars.REA_CI_FULL_ON_PUSH == 'true') ||
-          (github.event_name == 'schedule' && github.event.schedule == '23 1,5,7,11,13,17,19,23 * * *' &&
+          (github.event_name == 'schedule' && github.event.schedule == '23 9,21 * * *' &&
            steps.qualification.outputs.run_full != 'false'))
         env:
           GH_TOKEN: ${{ github.token }}
@@ -191,7 +191,7 @@ jobs:
           HEAD_SHA: ${{ inputs.source_sha || github.event.pull_request.head.sha || github.sha }}
           CI_SKIP_FULL: ${{ steps.qualification.outputs.run_full == 'false' }}
           CI_PUSH_WARM_ONLY: ${{ github.event_name == 'push' && inputs.source_sha == '' && vars.REA_CI_FULL_ON_PUSH != 'true' }}
-          CI_SCHEDULE_FAST: ${{ github.event_name == 'schedule' && inputs.source_sha == '' && github.event.schedule == '23 1,5,7,11,13,17,19,23 * * *' }}
+          CI_SCHEDULE_FAST: ${{ github.event_name == 'schedule' && inputs.source_sha == '' && github.event.schedule == '23 9,21 * * *' }}
         run: node scripts/ci/plan.mjs
       - name: Record affected-test prediction before the full suite
         id: shadow-upload

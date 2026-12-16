@@ -831,8 +831,8 @@ it("keeps fast feedback separate from complete qualification and release proof",
     })
     .parse(parse(await readRepoFile("../../../.github/workflows/ci.yml")));
   expect(ci.on.schedule).toEqual([
-    { cron: "23 1,5,7,11,13,17,19,23 * * *" },
-    { cron: "23 9,15,21 * * *" },
+    { cron: "23 9,21 * * *" },
+    { cron: "23 15 * * *" },
     { cron: "23 3 * * *" },
   ]);
   expect(ci.concurrency.group).toContain("'qualification' || 'feedback'");

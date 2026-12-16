@@ -110,7 +110,7 @@ it("checks out test sources only for fast PRs and history only for revision comp
   )?.with;
   const sparse = z.string().parse(checkout?.["sparse-checkout"]);
   const depth = z.string().parse(checkout?.["fetch-depth"]);
-  const fastSweep = "23 1,5,7,11,13,17,19,23 * * *";
+  const fastSweep = "23 9,21 * * *";
   for (const [event, full, fullOnPush, schedule, expectedDepth, traceTests] of [
     ["pull_request", false, false, "", 0, true],
     ["pull_request", true, false, "", 1, false],

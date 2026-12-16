@@ -798,11 +798,11 @@ allowed: Vitest's skip state does not establish whether a skipped module was
 required on that runner. Review the listed skips against platform and provider
 prerequisites; the inventory alone does not prove every required case ran.
 
-Scheduled full qualification is admitted every six hours at minute 23 (03:23,
-09:23, 15:23, and 21:23 UTC). A forced full run at
+Scheduled full qualification is admitted every twelve hours at minute 23
+(03:23 and 15:23 UTC). A forced full run at
 03:23 UTC refreshes runner and dependency drift every day. Scheduled fast main
-sweeps run on the intervening two-hour slots (01:23, 05:23, 07:23, 11:23,
-13:23, 17:23, 19:23, and 23:23 UTC), running the complete portable suite,
+sweeps run on the intervening slots (09:23 and 21:23 UTC), running the complete
+portable suite,
 publishing `test-timings-fast`, and running changed host/provider lanes since
 the last verified scheduled ancestor. Pushes to `main` default to the `warm`
 tier (running `static`, `build`, advertised-schema verification, and refreshing
